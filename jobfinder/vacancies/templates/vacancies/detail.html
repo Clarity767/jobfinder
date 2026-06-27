@@ -1,0 +1,46 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Vacancy detail{% endblock %}
+
+{% block content %}
+
+<section class="vacancy-detail">
+
+    <h1 class="vacancy-detail__title">{{ vacancy.title }}</h1>
+
+    <div class="vacancy-detail__info">
+
+        <p><strong>Company:</strong> {{ vacancy.company }}</p>
+
+        <p><strong>Location:</strong> {{ vacancy.location }}</p>
+
+        <p><strong>Salary:</strong> {{ vacancy.salary }}</p>
+
+    </div>
+
+    <div class="vacancy-detail__description">
+
+        <h3>Description</h3>
+        <p>{{ vacancy.description }}</p>
+
+    </div>
+
+    <div class="vacancy-detail__actions">
+
+        <a class="btn" href="{% url 'update' vacancy.pk %}">
+            Edit
+        </a>
+
+        <a class="btn btn--danger" href="{% url 'delete' vacancy.pk %}">
+            Delete
+        </a>
+
+        <a class="btn" href="{% url 'vacancies' %}">
+            Back
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

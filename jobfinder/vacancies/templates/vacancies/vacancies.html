@@ -1,0 +1,89 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Vacancies{% endblock %}
+
+{% block content %}
+
+<section class="vacancies">
+
+    <h1 class="vacancies__title">All vacancies</h1>
+
+
+    <form method="get" class="vacancies__search-form">
+        <input type="text" name="q" placeholder="Python, Django ..." value="{{ request.GET.q }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    <a href="{% url 'parse_job' %}" class="btn btn-primary">
+    🔄 Обновити вакансії
+    </a>
+
+    {%if page_obj %}
+    <div class="vacancies__list">
+
+        {% for vacancy in page_obj %}
+
+            <div class="vacancy-card">
+
+                <h2 class="vacancy-card__title">
+                    <a href="{% url 'detail' vacancy.pk %}">
+                        {{ vacancy.title }}
+                    </a>
+                </h2>
+
+                <p class="vacancy-card__company">
+                    {{ vacancy.company }}
+                </p>
+
+                <p class="vacancy-card__location">
+                    {{ vacancy.location }}
+                </p>
+
+                {% if vacancy.source_url %}
+                <a href="{{ vacancy.source_url }}" target="_blank" class="btn btn--secondary">
+                    View on Jooble
+                </a>
+                {% endif %}
+
+                <div class="vacancy-card__actions">
+                    <a class="btn" href="{% url 'detail' vacancy.pk %}">
+                        Detail
+                    </a>
+
+                    <a class="btn" href="{% url 'update' vacancy.pk %}">
+                        Edit
+                    </a>
+
+                    <a class="btn btn--danger" href="{% url 'delete' vacancy.pk %}">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+            <p>No vacancies found</p>
+        {% endfor %}
+
+    </div>
+
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a class="btn" href="?page={{ page_obj.previous_page_number }}">Prev</a>
+        {% endif %}
+
+        <span class="pagination__info">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a class="btn" href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a class="btn" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

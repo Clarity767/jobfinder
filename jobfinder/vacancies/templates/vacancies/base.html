@@ -1,0 +1,57 @@
+{% load static %}
+
+
+
+<!DOCTYPE html>
+<html lang="ua">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}JobFinder{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="page">
+
+    <header class="header">
+        <div class="container header__inner">
+            <nav class="nav">
+                <a class="nav__link" href="{% url 'home' %}">Home</a>
+                <a class="nav__link" href="{% url 'vacancies' %}">Vacancies</a>
+                <a class="nav__link nav__link--primary" href="{% url 'add_vacancy' %}">
+                    Add vacancy
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <p class="messages__item">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="content">
+                {% block content %}
+                {% endblock %}
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p class="footer__text">© 2026 JobFinder</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

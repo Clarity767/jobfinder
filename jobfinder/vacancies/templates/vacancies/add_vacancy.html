@@ -1,0 +1,53 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}
+    {% if object %}
+        Edit vacancy
+    {% else %}
+        Add vacancy
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="vacancy-form">
+
+    <h1 class="vacancy-form__title">
+        {% if object %}
+            Edit vacancy
+        {% else %}
+            Add new vacancy
+        {% endif %}
+    </h1>
+
+    {% if error %}
+        <p class="vacancy-form__error">{{ error }}</p>
+    {% endif %}
+
+    <form class="form" method="post">
+
+        {% csrf_token %}
+
+        <div class="form__fields">
+            {{ form.as_p }}
+        </div>
+
+        <div class="form__actions">
+            <button type="submit" class="btn btn--primary">
+                {% if object %}
+                    Update
+                {% else %}
+                    Create
+                {% endif %}
+            </button>
+
+            <a class="btn" href="{% url 'vacancies' %}">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

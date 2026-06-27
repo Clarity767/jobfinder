@@ -1,0 +1,34 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1 class="hero__title">JobFinder</h1>
+
+    <p class="hero__text">
+        This is a simple job board where you can view, add and manage vacancies.
+    </p>
+
+    <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'vacancies' %}">
+            View vacancies
+        </a>
+    </div>
+
+</section>
+
+<section class="info">
+
+    <h2 class="info__title">About the project</h2>
+
+    <p class="info__text">
+        This project is built with Django and demonstrates CRUD operations,
+        pagination, search and class-based views.
+    </p>
+
+</section>
+
+{% endblock %}

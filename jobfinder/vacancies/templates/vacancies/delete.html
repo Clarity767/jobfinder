@@ -1,0 +1,35 @@
+{% extends 'vacancies/base.html' %}
+
+{% block title %}Delete vacancy{% endblock %}
+
+{% block content %}
+
+<section class="vacancy-delete">
+
+    <h1 class="vacancy-delete__title">Delete vacancy</h1>
+
+    <p class="vacancy-delete__text">
+        Are you sure you want to delete:
+    </p>
+
+    <h3 class="vacancy-delete__name">
+        {{ object.title }}
+    </h3>
+
+    <form method="post" class="vacancy-delete__form">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn--danger">
+            Yes, delete
+        </button>
+
+        <a class="btn" href="{% url 'detail' object.pk %}">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}
